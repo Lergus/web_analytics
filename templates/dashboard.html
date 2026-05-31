@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="header">
+    <h1>📊 Analytics Overview</h1>
+</div>
+
+<div class="container">
+
+    <div class="cards">
+        <div class="card">
+            <h2>Total Visits</h2>
+            <p>{{ total_visits }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Unique Visitors</h2>
+            <p>{{ unique_visitors }}</p>
+        </div>
+    </div>
+
+    <div class="charts">
+
+        <div class="chart-box">
+            <h3>Browser Usage</h3>
+            <canvas id="browserChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h3>Device Usage</h3>
+            <canvas id="deviceChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const browserLabels = {{ browsers | map(attribute=0) | list | tojson }};
+const browserData = {{ browsers | map(attribute=1) | list | tojson }};
+
+const deviceLabels = {{ devices | map(attribute=0) | list | tojson }};
+const deviceData = {{ devices | map(attribute=1) | list | tojson }};
+
+new Chart(document.getElementById('browserChart'), {
+    type: 'pie',
+    data: {
+        labels: browserLabels,
+        datasets: [{
+            data: browserData
+        }]
+    }
+});
+
+new Chart(document.getElementById('deviceChart'), {
+    type: 'bar',
+    data: {
+        labels: deviceLabels,
+        datasets: [{
+            label: 'Users',
+            data: deviceData
+        }]
+    }
+});
+</script>
+
+{% endblock %}
